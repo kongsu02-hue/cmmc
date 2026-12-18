@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCS·CMMC 직무 비교표</title>
+<meta name="description" content="CMMC(NIST SP 800-171) 14개 보안 영역과 인증 절차 직무를 현행 정보보호 NCS 능력단위와 직무별로 비교한 표">
+<style>
+:root{--bg:#e9edf1;--card:#fff;--ink:#1c232b;--muted:#5f6b77;--line:#d4dbe2;--accent:#2563a8;--soft:#e3edf8;--desk:#2c3e50;--head:#1f3a68;
+  --ok:#1f7a45;--ok-soft:#e1f3e8;--part:#9a5a12;--part-soft:#f8ecd9;--no:#b3261e;--no-soft:#fbe9e7}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--card:#1c2229;--ink:#e3e8ee;--muted:#98a4b0;--line:#2e3740;--accent:#7fb0e0;--soft:#1f2c38;--head:#9cc3ec;
+  --ok:#7cc79a;--ok-soft:#1d3226;--part:#e0a35a;--part-soft:#3a2c1a;--no:#f2867c;--no-soft:#3a1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.topbar{background:var(--desk);color:#e8eef4}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;max-width:1100px;margin:0 auto}
+.topbar h1{font-size:1.05rem;margin:0;margin-right:auto}
+.topbar h1 small{display:block;font-weight:400;font-size:.78rem;color:#aebdcc}
+.topbar a{color:#cfe2f5}
+.btn{font:inherit;font-size:.85rem;background:#2563a8;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.paper{max-width:1100px;margin:14px auto 40px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 28px}
+@media (max-width:640px){.paper{padding:16px 12px;border-radius:0}}
+h2{color:var(--head);font-size:1.15rem;border-bottom:2px solid var(--head);padding-bottom:4px;margin:30px 0 10px}
+h2:first-of-type{margin-top:6px}
+.lead{font-size:1rem;margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.stat{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+.tw{overflow-x:auto;margin:8px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:820px}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--soft);white-space:nowrap}
+td.c{text-align:center;white-space:nowrap}
+.tag{display:inline-block;border-radius:10px;padding:1px 9px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.ok{background:var(--ok-soft);color:var(--ok)}
+.part{background:var(--part-soft);color:var(--part)}
+.no{background:var(--no-soft);color:var(--no)}
+.new{font-weight:700;color:var(--accent)}
+.legend{font-size:.82rem;color:var(--muted);margin:4px 0 0}
+.note{font-size:.82rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 14px 30px}
+@media print{.topbar,.noprint,footer{display:none}body{background:#fff;color:#000}.paper{border:0;margin:0;max-width:none}table{min-width:0}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <h1>NCS·CMMC 직무 비교표<small>현행 정보보호 NCS 능력단위와 CMMC 요구 직무 대응 · <a href="ncs.html">NCS 개선 제안서</a> · <a href="index.html">레벨 1 시뮬레이터</a> · <a href="ssp.html">SSP 실습</a></small></h1>
+  <button class="btn" onclick="print()">인쇄 · PDF 저장</button>
+</div></div>
+
+<article class="paper">
+<h2>요약</h2>
+<p class="lead">CMMC의 기술 통제(14개 보안 영역)는 현행 정보보호 NCS로 대부분 수행할 수 있지만, 인증을 받기 위한 절차 직무(범위 설정, 보안 계획, 증거, 자체평가, 제출)는 NCS에 거의 없습니다. 그래서 신설 2개·수정 2개를 제안합니다.</p>
+<div class="stats">
+  <div class="stat"><b>10 / 14</b><span>보안 영역 중 기존 NCS로 대응되는 영역</span></div>
+  <div class="stat"><b>4 / 14</b><span>부분 대응 영역 (형상관리, 유지보수, 매체보호, 보안평가)</span></div>
+  <div class="stat"><b>6 / 10</b><span>인증 절차 직무 중 NCS에 없는 직무</span></div>
+</div>
+<p class="legend"><span class="tag ok">대응</span> 기존 능력단위로 수행 가능 · <span class="tag part">부분</span> 일부만 다룸 · <span class="tag no">없음</span> 해당 능력단위 없음 · <span class="new">신설</span>/<span class="new">수정</span> 이번 제안 반영</p>
+
+<h2>1. 인증 절차 직무 비교</h2>
+<p class="note">CMMC 평가를 받기 위해 기업이 수행해야 하는 직무입니다. 이번 제안의 핵심 근거가 되는 부분입니다.</p>
+<div class="tw"><table>
+<tr><th>CMMC 요구 직무</th><th>근거</th><th>기존 NCS 능력단위</th><th>대응</th><th>제안 반영</th></tr>
+<tr><td>보호대상 정보 유형 식별 (FCI·CUI 판별)</td><td>FAR 52.204-21, DFARS 252.204-7012, 32 CFR 170.4</td><td>-</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">신설</span> 보안 적용범위 설정 ①</td></tr>
+<tr><td>정보 흐름 분석 (수신·처리·저장·전달)</td><td>CMMC Scoping Guide</td><td>보안 위험관리 (자산 식별)</td><td class="c"><span class="tag part">부분</span></td><td><span class="new">신설</span> 보안 적용범위 설정 ②</td></tr>
+<tr><td>평가 범위 확정, 자산 범주 분류 (CUI 자산, SPA, CRMA, 특수 자산, 범위 밖)</td><td>32 CFR 170.19</td><td>-</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">신설</span> 보안 적용범위 설정 ③</td></tr>
+<tr><td>외부 서비스 관리 (클라우드 FedRAMP Moderate 동등, MSP 책임 매트릭스)</td><td>DFARS 252.204-7012(b)(2)(ii)(D), 32 CFR 170.19</td><td>관리적 보안 운영 (위탁 관리 일반)</td><td class="c"><span class="tag part">부분</span></td><td><span class="new">신설</span> 보안 적용범위 설정 (외부 연결 분류)</td></tr>
+<tr><td>정보보호 정책 수립</td><td>NIST SP 800-171 각 영역 정책 요구</td><td>정보보호 정책 기획 (2001060103)</td><td class="c"><span class="tag ok">대응</span></td><td>변경 없음</td></tr>
+<tr><td>시스템 보안 계획(SSP) 작성</td><td>NIST SP 800-171 3.12.4</td><td>정보보호 계획 수립 (조직 연간 계획 수준)</td><td class="c"><span class="tag part">부분</span></td><td><span class="new">수정</span> 정보보호 계획 수립 (요소 추가)</td></tr>
+<tr><td>조치 계획(POA&amp;M) 작성·이행 관리</td><td>NIST SP 800-171 3.12.2, 32 CFR 170.21</td><td>-</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">수정</span> 정보보호 계획 수립 (요소 추가)</td></tr>
+<tr><td>요구사항별 이행 증거 확보</td><td>NIST SP 800-171A (문서·인터뷰·시험)</td><td>-</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">수정</span> 관리적 보안 운영 / <span class="new">신설</span> 보안 적합성 자체평가 ①</td></tr>
+<tr><td>자체평가 점수 산정 (110점 만점, 최저 -203점)</td><td>NIST SP 800-171A, DoD Assessment Methodology</td><td>정보보호 거버넌스 구현 (내부 감사)</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">신설</span> 보안 적합성 자체평가 ②</td></tr>
+<tr><td>평가 결과 제출(SPRS), 연간 확인서, 제3자 심사(C3PAO) 대응</td><td>DFARS 252.204-7019·7020·7021, 32 CFR 170.22</td><td>-</td><td class="c"><span class="tag no">없음</span></td><td><span class="new">신설</span> 보안 적합성 자체평가 ③</td></tr>
+</table></div>
+
+<h2>2. 보안 영역별 비교 (NIST SP 800-171 Rev.2, 14개 영역 110개 요구사항)</h2>
+<p class="note">레벨 1은 이 중 15개(FAR 52.204-21), 레벨 2는 110개 전부입니다. 기존 NCS 능력단위는 정보보호 소분류(정보보호관리·운영, 보안사고분석대응) 기준입니다.</p>
+<div class="tw"><table>
+<tr><th>CMMC 보안 영역</th><th class="c">요구사항 수<br>(레벨 1 / 2)</th><th>주요 직무 내용</th><th>기존 NCS 능력단위</th><th>대응</th><th>부족한 점 · 제안 반영</th></tr>
+<tr><td>AC 접근통제</td><td class="c">4 / 22</td><td>권한자만 접근, 최소 권한, 원격 접속·무선·모바일 통제, CUI 흐름 통제</td><td>시스템 보안 운영, 네트워크 보안 운영, 애플리케이션 보안 운영</td><td class="c"><span class="tag ok">대응</span></td><td>CUI 흐름 통제와 증거 관점 → <span class="new">수정</span> 관리적 보안 운영</td></tr>
+<tr><td>AT 인식·교육</td><td class="c">- / 3</td><td>보안 인식 교육, 역할별 교육, 내부자 위협 교육</td><td>관리적 보안 운영</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><td>AU 감사·책임추적</td><td class="c">- / 9</td><td>감사 로그 생성·보존·검토, 시각 동기화, 로그 보호</td><td>시스템 보안 운영, 보안로그 분석(보안사고분석대응)</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><td>CM 형상관리</td><td class="c">- / 9</td><td>기준 설정(베이스라인), 변경 통제, 불필요 기능 제거, 소프트웨어 허용 목록</td><td>시스템 보안 운영, 보안 장비 운용</td><td class="c"><span class="tag part">부분</span></td><td>베이스라인·변경 통제 기록 → <span class="new">수정</span> 관리적 보안 운영(증거)</td></tr>
+<tr><td>IA 식별·인증</td><td class="c">2 / 11</td><td>사용자·장치 식별, 다중인증(MFA), 암호 정책, 재사용 방지</td><td>시스템 보안 운영, 애플리케이션 보안 운영</td><td class="c"><span class="tag ok">대응</span></td><td>MFA 이행 점검 → <span class="new">수정</span> 관리적 보안 운영</td></tr>
+<tr><td>IR 사고대응</td><td class="c">- / 3</td><td>사고 대응 체계, 탐지·보고, 대응 훈련</td><td>침해사고 분석, 보안사고 대응(보안사고분석대응)</td><td class="c"><span class="tag ok">대응</span></td><td>72시간 내 국방부 보고(DFARS 7012) → <span class="new">수정</span> 관리적 보안 운영</td></tr>
+<tr><td>MA 유지보수</td><td class="c">- / 6</td><td>유지보수 통제, 원격 유지보수 MFA, 반출 장비 CUI 삭제</td><td>시스템 보안 운영, 보안 장비 운용</td><td class="c"><span class="tag part">부분</span></td><td>원격 유지보수·제조사 지원 통제 → <span class="new">신설</span> 적용범위 설정(외부 연결)</td></tr>
+<tr><td>MP 매체보호</td><td class="c">1 / 9</td><td>CUI 매체 보호·표시, 폐기·소거 기록, 이동식 매체 통제, 반출 시 암호화</td><td>관리적 보안 운영, 물리 보안 운영</td><td class="c"><span class="tag part">부분</span></td><td>CUI 표시와 폐기 기록 → <span class="new">수정</span> 관리적 보안 운영</td></tr>
+<tr><td>PS 인적보안</td><td class="c">- / 2</td><td>접근 전 신원 확인, 퇴직·전보 시 권한 회수</td><td>관리적 보안 운영</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><td>PE 물리보호</td><td class="c">2 / 6</td><td>출입 통제, 방문자 동행·기록, 출입 장치 관리</td><td>물리 보안 운영</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><td>RA 위험평가</td><td class="c">- / 3</td><td>위험 평가, 취약점 점검, 취약점 조치</td><td>보안 위험관리 (2001060105)</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><td>CA 보안평가</td><td class="c">- / 4</td><td>통제 효과 평가, 조치 계획(POA&amp;M), 지속 모니터링, 시스템 보안 계획(SSP)</td><td>정보보호 거버넌스 구현 (2001060101), 정보보호 계획 수립</td><td class="c"><span class="tag part">부분</span></td><td>SSP·POA&amp;M·평가 → <span class="new">수정</span> 정보보호 계획 수립, <span class="new">신설</span> 보안 적합성 자체평가</td></tr>
+<tr><td>SC 시스템·통신보호</td><td class="c">2 / 16</td><td>경계 보호, 공개 구역(DMZ) 분리, 기본 거부, 전송 암호화(FIPS 검증), 세션 관리</td><td>네트워크 보안 운영, 보안 장비 운용</td><td class="c"><span class="tag ok">대응</span></td><td>FIPS 검증 암호 사용 여부는 지식 항목으로 보강</td></tr>
+<tr><td>SI 시스템·정보무결성</td><td class="c">4 / 7</td><td>결함 조치(패치), 악성코드 방지·갱신·검사, 보안 경보 모니터링</td><td>시스템 보안 운영, 보안 장비 운용, 악성코드 분석</td><td class="c"><span class="tag ok">대응</span></td><td>-</td></tr>
+<tr><th>합계</th><th class="c">15 / 110</th><th colspan="4">대응 10개 영역 · 부분 4개 영역</th></tr>
+</table></div>
+
+<h2>3. 기존 NCS 능력단위 기준 정리</h2>
+<p class="note">같은 내용을 기존 능력단위 쪽에서 본 표입니다.</p>
+<div class="tw"><table>
+<tr><th>기존 NCS 능력단위 (정보보호관리·운영)</th><th>대응하는 CMMC 영역·직무</th><th>이번 제안</th></tr>
+<tr><td>정보보호 거버넌스 구현 (2001060101_19v2, 수준 8)</td><td>CA 일부(내부 평가)</td><td>변경 없음 (공식 평가는 신설 단위로 분리)</td></tr>
+<tr><td>정보보호 정책 기획 (2001060103_19v2, 수준 7)</td><td>각 영역 정책</td><td>변경 없음</td></tr>
+<tr><td>보안 위험관리 (2001060105_19v2, 수준 7)</td><td>RA, 자산 식별</td><td>변경 없음 (범위 설정은 신설 단위로 분리)</td></tr>
+<tr><td>정보보호 계획 수립</td><td>CA(SSP·POA&amp;M)</td><td><span class="new">수정</span> "시스템 보안 계획 작성하기" 요소 추가</td></tr>
+<tr><td>관리적 보안 운영</td><td>AT, PS, MP, CM·IA·IR 이행 점검</td><td><span class="new">수정</span> 요구사항별 이행·증거, 사고 보고 기한 수행준거 추가</td></tr>
+<tr><td>물리 보안 운영</td><td>PE, MP 일부</td><td>변경 없음</td></tr>
+<tr><td>네트워크 보안 운영</td><td>AC, SC</td><td>변경 없음</td></tr>
+<tr><td>시스템 보안 운영</td><td>AC, AU, CM, IA, MA, SI</td><td>변경 없음</td></tr>
+<tr><td>애플리케이션 보안 운영</td><td>AC, IA</td><td>변경 없음</td></tr>
+<tr><td>보안 장비 운용</td><td>SC, SI, CM</td><td>변경 없음</td></tr>
+<tr><td class="new">보안 적용범위 설정 (신설, 수준 5)</td><td>정보 유형 식별, 흐름 분석, 범위·자산 분류, 외부 연결</td><td><span class="new">신설</span></td></tr>
+<tr><td class="new">보안 적합성 자체평가 (신설, 수준 6)</td><td>증거 수집, 점수 산정, SPRS 제출·연간 확인·제3자 심사</td><td><span class="new">신설</span></td></tr>
+</table></div>
+
+<h2>확인 범위와 출처</h2>
+<ul class="note">
+<li>기존 NCS는 능력단위 이름과 일부 분류번호(NCS 누리집 제안 화면, 공공기관 NCS 직무설명자료) 기준으로 대응시켰습니다. 각 능력단위의 수행준거 원문과 항목 단위 대조는 아직 하지 않았습니다.</li>
+<li>CMMC 요구사항 수: NIST SP 800-171 Rev.2(110개), FAR 52.204-21(레벨 1, 15개). 평가 점수 범위는 DoD Assessment Methodology 기준입니다.</li>
+<li>근거 법령: 32 CFR Part 170, DFARS 252.204-7012·7019·7020·7021.</li>
+</ul>
+</article>
+<footer>교육·제안 검토용 비교표 · <a href="https://github.com/kongsu02-hue/cmmc">GitHub 저장소</a></footer>
+</body>
+</html>
